@@ -4,18 +4,20 @@ namespace Database\Seeders;
 
 use App\Models\Store;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
 
     /**
      * Seed the application's database.
      */
     public function run(): void
     {
-        Store::factory(100)->create();
+        $this->call([
+            CategorySeeder::class,
+            ProductSeeder::class,
+            StoreSeeder::class
+        ]);
     }
 }
