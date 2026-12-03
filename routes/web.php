@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\StoreController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,4 +14,4 @@ Route::get('/store/{store}/edit', [StoreController::class, 'edit'])->name('store
 Route::put('/store/{store}/update', [StoreController::class, 'update'])->name('store.update');
 Route::get('/store/{store}/destroy', [StoreController::class, 'destroy'])->name('store.destroy');
 
-
+Route::resource('category', CategoryController::class);
