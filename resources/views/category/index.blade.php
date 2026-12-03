@@ -39,12 +39,16 @@
                     <td class="fw-bold text-start">{{ $cat->name }}</td>
                     <td class="text-start">{{ $cat->slug }}</td>
                     <td class="text-start">{{ $cat->description }}</td>
-                    <td style="font-size: 24px; text-align: center;">
-                {{ $cat->icon }}
-</td>
+                    <td style="font-size: 24px; text-align: center;">{{ $cat->icon }}</td>
                     <td><span class="badge bg-success px-3 py-2">aktif</span></td>
-                    <td>
+
+                    <td class="text-center">
                         <a href="/category/{{ $cat->id }}/edit" class="btn btn-warning btn-sm">Edit</a>
+                        <form action="/category/{{ $cat->id }}" method="POST" style="display:inline-block" onsubmit="return confirm('Yakin mau hapus Category {{ $cat->name }}?')">
+                            @csrf
+                            @method('DELETE')
+                            <button class="btn btn-danger btn-sm">Delete</button>
+                        </form>
                     </td>
                 </tr>
                 @endforeach

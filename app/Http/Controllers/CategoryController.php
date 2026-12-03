@@ -115,6 +115,8 @@ class CategoryController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $category = \App\Models\Category::findOrFail($id);
+        $category->delete();
+        return redirect('/category')->with('success', 'Data Berhasil Dihapus!');
     }
 }
