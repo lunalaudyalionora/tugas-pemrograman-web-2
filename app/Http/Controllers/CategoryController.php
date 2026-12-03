@@ -79,7 +79,8 @@ class CategoryController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $category = \App\Models\Category::findOrFail($id);
+        return view('category.show', compact('category'));
     }
 
     /**

@@ -44,6 +44,7 @@
 
                     <td class="text-center">
                         <a href="/category/{{ $cat->id }}/edit" class="btn btn-warning btn-sm">Edit</a>
+                       <a href="/category/{{ $cat->id }}" class="btn btn-sm text-white bg-success">Detail</a>
                         <form action="/category/{{ $cat->id }}" method="POST" style="display:inline-block" onsubmit="return confirm('Yakin mau hapus Category {{ $cat->name }}?')">
                             @csrf
                             @method('DELETE')
