@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use Illuminate\Support\Str;
 use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -17,8 +18,13 @@ class CategoryFactory extends Factory
      */
     public function definition(): array
     {
+        $name = fake()->unique()->randomElement(['Kuliner','Minuman','Fashion','Jasa','Kerajinan']);
         return [
-            //
+            'name' => $name,
+            'slug' => Str::slug($name) . '-' . fake()->unique()->numberBetween(1,100),
+            'description' => fake()->sentence(10),
+            'icon' => 'icon-'.$name,
+            'status' => fake()->randomElement(['aktif','nonaktif']),
         ];
     }
 }

@@ -24,7 +24,7 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Category</label>
-                    <input type="text" name="category" value="{{ old('category') }}" class="form-control rounded-3 py-2 @error('category') is-invalid @enderror" placeholder="Contoh: Kuliner, Fashion">
+                    <input type="text" name="category" value="{{ old('category') }}" class="form-control rounded-3 py-2 @error('category') is-invalid @enderror" placeholder="Contoh: Kuliner, Fashion, Minuman, Jasa, Kerajinan">
                     @error('category')
                         <div class="text-danger small mt-1">{{ $message }}</div>
                     @enderror
