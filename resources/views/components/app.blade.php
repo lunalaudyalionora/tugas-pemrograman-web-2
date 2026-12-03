@@ -25,10 +25,10 @@
   </div>
 </nav>
 
-{{-- page title --}}
+{{{-- page title --}}
 <div class="bg-success py-5 text-center text-white">
-  <h1 class="fw-bold">{{ $title }}</h1>
- <p class="text-white-50 small m-0 mt-1">Data-Data UMKM • Makassar</p>
+    <h1 class="fw-bold">{{ $title ?? 'Data UMKM' }}</h1>
+    <p class="text-white-50 small m-0 mt-1">Data-Data UMKM • Makassar</p>
 </div>
 
 {{-- main app --}}

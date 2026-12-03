@@ -14,13 +14,13 @@
         <table class="table table-bordered mt-3 text-center align-middle">
             <thead>
                 <tr>
-                    <th colspan="6" class="text-center bg-success" style="border-radius: 6px; padding: 6px !important;">
+                    <th colspan="7" class="text-center bg-success" style="border-radius: 6px; padding: 6px !important;">
                         <a href="/category/create" class="text-decoration-none fw-bold text-white" style="display:block; width:100%; font-size: 14px;">
                             + Create Category
                         </a>
                     </th>
                 </tr>
-                    <td colspan="6" style="height: 10px; border: none; background: transparent;"></td>
+                    <td colspan="7" style="height: 10px; border: none; background: transparent;"></td>
                 </tr>
                 <tr class="table-success">
                     <th>#</th>
@@ -29,6 +29,7 @@
                     <th class="text-start">Description</th>
                     <th>Icon</th>
                     <th>Status</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -38,10 +39,13 @@
                     <td class="fw-bold text-start">{{ $cat->name }}</td>
                     <td class="text-start">{{ $cat->slug }}</td>
                     <td class="text-start">{{ $cat->description }}</td>
-                   <td style="font-size: 24px; text-align: center;">
-    {{ $cat->icon }}
+                    <td style="font-size: 24px; text-align: center;">
+                {{ $cat->icon }}
 </td>
                     <td><span class="badge bg-success px-3 py-2">aktif</span></td>
+                    <td>
+                        <a href="/category/{{ $cat->id }}/edit" class="btn btn-warning btn-sm">Edit</a>
+                    </td>
                 </tr>
                 @endforeach
             </tbody>

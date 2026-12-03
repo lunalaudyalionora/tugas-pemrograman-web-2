@@ -87,7 +87,8 @@ class CategoryController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $category = Category::findOrFail($id);
+        return view('category.edit', compact('category'));
     }
 
     /**
@@ -95,7 +96,18 @@ class CategoryController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+        'name' => 'required|min:3',
+        'description' => 'required',
+    ]);
+
+    $category = Category::findOrFail($id);
+    $category->update([
+        'name' => $request->name,
+        'description' => $request->description,
+    ]);
+
+    return redirect('/category')->with('success','Berhasil di update');
     }
 
     /**
