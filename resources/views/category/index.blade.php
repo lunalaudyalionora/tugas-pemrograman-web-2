@@ -6,9 +6,22 @@
             <h3 class="fw-bold mb-1">🗂️ Daftar Category</h3>
             <small class="text-muted">Kelola kategori produk UMKM untuk memudahkan pelanggan mencari produk</small>
         </div>
-        
+        @if(session('success'))
+<div class="alert alert-success">
+    {{ session('success') }}
+</div>
+@endif
         <table class="table table-bordered mt-3 text-center align-middle">
             <thead>
+                <tr>
+                    <th colspan="6" class="text-center bg-success" style="border-radius: 6px; padding: 6px !important;">
+                        <a href="/category/create" class="text-decoration-none fw-bold text-white" style="display:block; width:100%; font-size: 14px;">
+                            + Create Category
+                        </a>
+                    </th>
+                </tr>
+                    <td colspan="6" style="height: 10px; border: none; background: transparent;"></td>
+                </tr>
                 <tr class="table-success">
                     <th>#</th>
                     <th class="text-start">Name Category</th>
@@ -25,15 +38,9 @@
                     <td class="fw-bold text-start">{{ $cat->name }}</td>
                     <td class="text-start">{{ $cat->slug }}</td>
                     <td class="text-start">{{ $cat->description }}</td>
-                    <td style="font-size: 24px">
-                        @if($cat->name == 'Kuliner') 🍜
-                        @elseif($cat->name == 'Minuman') 🥤
-                        @elseif($cat->name == 'Fashion') 👗
-                        @elseif($cat->name == 'Jasa') 🛠️
-                        @elseif($cat->name == 'Kerajinan') 🎨
-                        @else 📦
-                        @endif
-                    </td>
+                   <td style="font-size: 24px; text-align: center;">
+    {{ $cat->icon }}
+</td>
                     <td><span class="badge bg-success px-3 py-2">aktif</span></td>
                 </tr>
                 @endforeach

@@ -15,3 +15,4 @@ Route::put('/store/{store}/update', [StoreController::class, 'update'])->name('s
 Route::get('/store/{store}/destroy', [StoreController::class, 'destroy'])->name('store.destroy');
 
 Route::resource('category', CategoryController::class);
+Route::get('/category/create', [CategoryController::class, 'create']);

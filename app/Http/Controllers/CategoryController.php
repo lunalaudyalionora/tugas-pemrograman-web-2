@@ -23,17 +23,57 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        //
+        return view('category.create', [
+        'title' => 'Tambah Category'
+    ]);
     }
 
     /**
      * Category a newly created resource in storage.
      */
-    public function category(Request $request)
+    public function store(Request $request)
     {
-        //
+    $request->validate([
+    'name' => 'required|min:3|unique:categories,name',
+    'description' => 'required|min:5',
+    ], [
+    'name.required' => 'Nama category wajib di input',
+    'name.unique' => 'Nama category ini sudah ada , silahkan masukkan category lain!',
+    'name.min' => 'Nama minimal 3 huruf!',
+    'description.required' => 'Deskripsi wajib di input',
+]   );
+    $name = strtolower($request->name);
+    
+    $map = [
+        'kuliner' => '🍜', 'makanan' => '🍜',
+        'minuman' => '🥤', 'drink' => '🥤',
+        'fashion' => '👗', 'pakaian' => '👗', 'baju' => '👗',
+        'jasa' => '🛠️', 'service' => '🛠️',
+        'kerajinan' => '🎨', 'kriya' => '🎨',
+        'elektronik' => '💻', 'hp' => '📱', 'komputer' => '💻',
+        'pertanian' => '🌾', 'tani' => '🌾',
+        'ternak' => '🐄',
+        'cantik' => '💄',
+    ];
+
+    $icon = ''; // default
+    foreach($map as $key => $emoji){
+        if(str_contains($name, $key)){
+            $icon = $emoji;
+            break;
+        }
     }
 
+    Category::create([
+        'name' => $request->name,
+        'slug' => \Illuminate\Support\Str::slug($request->name),
+        'description' => $request->description,
+        'icon' => $icon,
+        'status' => 'aktif'
+    ]);
+
+    return redirect('/category')->with('success', 'Data berhasil ditambahkan!');
+}
     /**
      * Display the specified resource.
      */
