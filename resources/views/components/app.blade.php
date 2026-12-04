@@ -19,13 +19,13 @@
       <div class="navbar-nav ms-auto">
         <a class="nav-link active" href="{{ route('store.index') }}">Store</a>
         <a class="nav-link" href="{{ route('category.index') }}">Category</a>
-        <a class="nav-link" href="#">Product</a>
+        <a class="nav-link" href="{{ route('products.index') }}">Product</a>
       </div>
     </div>
   </div>
 </nav>
 
-{{{-- page title --}}
+{{-- page title --}}
 <div class="bg-success py-5 text-center text-white">
     <h1 class="fw-bold">{{ $title ?? 'Data UMKM' }}</h1>
     <p class="text-white-50 small m-0 mt-1">Data-Data UMKM • Makassar</p>
