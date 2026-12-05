@@ -52,6 +52,7 @@
                         <td>
                             <div class="d-flex gap-1">
                                     <a href="{{ route('products.edit', $product->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                                    <a href="{{ route('products.show', $product->id) }}" class="btn btn-success btn-sm">Detail</a>
                                     <form action="{{ route('products.destroy', $product->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin mau hapus produk ini?')">
                                     @csrf
                                     @method('DELETE')

@@ -67,7 +67,9 @@ class ProductController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $product = Product::findOrFail($id);
+        $title = 'Detail Produk';
+        return view('product.show', compact('product', 'title'));
     }
 
     /**
