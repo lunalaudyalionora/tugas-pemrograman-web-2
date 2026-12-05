@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Controllers;
 use Illuminate\Http\Request;
+use App\Models\Category;
 use App\Models\Product;
 class ProductController extends Controller
 {
@@ -24,15 +25,41 @@ class ProductController extends Controller
      */
     public function create()
     {
-        //
+        return view('product.create', [
+        'title' => 'Create Product',
+        'categories' => Category::all()
+        ]);  
     }
 
     /**
      * Product a newly created resource in storage.
      */
-    public function product(Request $request)
+    public function store(Request $request)
     {
-        //
+        $request->validate([
+        'name' => 'required|string|max:255',
+        'category_id' => 'required|exists:categories,id',
+        'sku' => 'required|string|unique:products,sku',
+        'price' => 'required|numeric|min:0',
+        'stock' => 'required|integer|min:0',
+        'description' => 'required|string',
+        'status' => 'required|in:ready,habis',
+    ], [
+        'name.required' => 'Nama produk wajib di input',
+        'category_id.required' => 'Category wajib dipilih!',
+        'sku.required' => 'SKU wajib di input',
+        'sku.unique' => 'SKU sudah dipakai, pakai SKU lain!',
+        'price.required' => 'Harga wajib di input',
+        'price.numeric' => 'Harga harus berupa angka!',
+        'stock.required' => 'Stok wajib di input',
+        'stock.integer' => 'Stok harus berupa angka!',
+        'description.required' => 'Deskripsi wajib di input',
+        'status.required' => 'Status wajib dipilih!',
+    ]);
+
+    Product::create($request->all());
+
+    return redirect()->route('products.index')->with('success', 'Product berhasil ditambahkan!');
     }
 
     /**

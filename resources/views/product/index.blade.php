@@ -21,6 +21,8 @@
         <h4 class="mb-1">🛍️ Daftar Product</h4>
         <p class="text-muted mb-4">Lihat semua produk UMKM kamu di sini</p>
 
+        <a class="btn btn-success mb-3 px-4 rounded-3" href="{{ route('products.create') }}" role="button">+ Create Product</a>
+
         <div class="table-responsive">
             <table class="table table-bordered table-striped align-middle" style="width: 100%;">
                 <thead>
