@@ -35,6 +35,7 @@
                         <th scope="col" style="width: 60px;">Stock</th>
                         <th scope="col" style="width: 30%;">Description</th>
                         <th scope="col">Status</th>
+                        <th scope="col" style="min-width: 210px; white-space: nowrap;">Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -48,8 +49,14 @@
                         <td>{{ $product->stock }}</td>
                         <td>{{ Str::limit($product->description, 50) }}</td>
                         <td>{{ $product->status }}</td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                    <a href="{{ route('products.edit', $product->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                            </div>
+                        </td>
                     </tr>
                     @endforeach
+
                 </tbody>
             </table>
         </div>

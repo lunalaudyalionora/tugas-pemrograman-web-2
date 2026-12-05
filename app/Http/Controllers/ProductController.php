@@ -75,7 +75,10 @@ class ProductController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $product = Product::findOrFail($id);
+        $categories = Category::all();
+        $title = 'Edit Produk';
+        return view('product.edit', compact('product', 'categories', 'title'));
     }
 
     /**
@@ -83,7 +86,29 @@ class ProductController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $product = Product::findOrFail($id);
+        $request->validate([
+
+        'name' => 'required|string|max:255',
+        'category_id' => 'required|exists:categories,id',
+        'sku' => 'required|string|unique:products,sku,' . $product->id,
+        'price' => 'required|numeric|min:0',
+        'stock' => 'required|integer|min:0',
+        'description' => 'required|string',
+        'status' => 'required|in:ready,habis',
+    ], [
+        'name.required' => 'Nama produk wajib di input',
+        'category_id.required' => 'Kategori wajib di pilih',
+        'sku.required' => 'SKU wajib di input',
+        'sku.unique' => 'SKU sudah digunakan',
+        'price.required' => 'Harga wajib di input',
+        'stock.required' => 'Stok wajib di input',
+        'description.required' => 'Deskripsi wajib di input',
+        'status.required' => 'Status wajib di pilih',
+    ]);
+
+    $product->update($request->all());
+    return redirect()->route('products.index')->with('success', 'Produk berhasil diupdate!');
     }
 
     /**
